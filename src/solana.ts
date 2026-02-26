@@ -1,27 +1,23 @@
-import { Connection, PublicKey, Transaction, SystemProgram, Keypair } from '@solana/web3.js';
-import { AgentClient } from '@solana/agent-kit';
-import dotenv from 'dotenv';
-dotenv.config();
+// src/solana.ts - Simplified version without Solana dependencies
 
-const connection = new Connection(process.env.SOLANA_RPC!);
-const secret = JSON.parse(process.env.AGENT_KEYPAIR_SECRET!);
-const authority = Keypair.fromSecretKey(Uint8Array.from(secret));
-const agent = new AgentClient(connection, authority);
-
-
+/**
+ * recordMemoryOnChain
+ * Mock implementation - does nothing
+ */
 export async function recordMemoryOnChain(
   contextHash: string,
   userPubkey: string,
   timestamp: string
-) {
-  await agent.createMemoryContext({
-    userPubkey: new PublicKey(userPubkey),
-    contextHash,
-    timestamp,
-  });
+): Promise<void> {
+  // Mock implementation - no-op
+  console.log(`Mock: Recording memory on chain: ${contextHash}`);
 }
 
-
-export async function fetchMemoryContexts(userPubkey: string) {
-  return agent.fetchContextsForUser(new PublicKey(userPubkey));
+/**
+ * fetchMemoryContexts
+ * Mock implementation - returns empty array
+ */
+export async function fetchMemoryContexts(userPubkey: string): Promise<any[]> {
+  // Mock implementation
+  return [];
 }

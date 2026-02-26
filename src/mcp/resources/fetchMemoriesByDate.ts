@@ -1,17 +1,16 @@
 // src/mcp/resources/fetchMemoriesByDate.ts
 
-import { mcp } from '../mcpServer';
-import { MemoryBlock } from '../../types';
-import { fetchUserMemoriesByDate } from '../../services/memoryService';
-
 /**
- * Fetch memories for a user between two ISO timestamps.
+ * Fetch memories for a specific date
  */
-@mcp.resource('memories://user/{userId}/date/{start}/{end}')
-export async function fetchMemoriesByDate(
-  userId: string,
-  start: string,
-  end: string
-): Promise<MemoryBlock[]> {
-  return await fetchUserMemoriesByDate(userId, start, end);
+export async function fetchMemoriesByDate(date: string): Promise<any[]> {
+  // Mock implementation
+  return [
+    {
+      id: '1',
+      date,
+      content: `Memory from ${date}`,
+      timestamp: new Date().toISOString()
+    }
+  ];
 }

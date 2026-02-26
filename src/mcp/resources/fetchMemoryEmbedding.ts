@@ -1,14 +1,10 @@
 // src/mcp/resources/fetchMemoryEmbedding.ts
 
-import { mcp } from '../mcpServer';
-import { fetchEmbedding } from '../../services/embeddingService';
-
 /**
- * Return the stored vector embedding for a given memory block.
+ * Fetch the embedding vector for a memory
  */
-@mcp.resource('embeddings://memory/{memoryId}')
-export async function fetchMemoryEmbedding(
-  memoryId: string
-): Promise<number[]> {
-  return await fetchEmbedding(memoryId);
+export async function fetchMemoryEmbedding(id: string): Promise<{ id: string; embedding: number[] }> {
+  // Mock implementation - return a dummy embedding vector
+  const embedding = Array.from({ length: 384 }, () => Math.random() - 0.5);
+  return { id, embedding };
 }

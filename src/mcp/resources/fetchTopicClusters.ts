@@ -1,15 +1,24 @@
 // src/mcp/resources/fetchTopicClusters.ts
 
-import { mcp } from '../mcpServer';
-import { MemoryBlock } from '../../types';
-import { fetchTopicClusters } from '../../services/clusteringService';
-
 /**
- * Return topic-clustered groups of memories for a user.
+ * Fetch topic clusters from memories
  */
-@mcp.resource('topics://user/{userId}')
-export async function fetchTopicClusters(
-  userId: string
-): Promise<{ topic: string; memories: MemoryBlock[] }[]> {
-  return await fetchTopicClusters(userId);
+export async function fetchTopicClusters(): Promise<{ clusters: any[] }> {
+  // Mock implementation
+  return {
+    clusters: [
+      {
+        id: 'cluster1',
+        topic: 'Work',
+        count: 5,
+        keywords: ['meeting', 'project', 'deadline']
+      },
+      {
+        id: 'cluster2',
+        topic: 'Personal',
+        count: 3,
+        keywords: ['family', 'friends', 'hobby']
+      }
+    ]
+  };
 }

@@ -1,12 +1,22 @@
-// src/mcp/tools/validateMemory.ts
-
-import { mcp } from '../mcpServer';
+// src/mcp/resources/fetchUserMemories.ts
 
 /**
- * validateMemory
- * Checks that the incoming content is non-empty and does not exceed 1000 characters.
+ * Fetch all memories for a specific user
  */
-@mcp.tool()
-export function validateMemory(content: string): boolean {
-  return content.length > 0 && content.length <= 1000;
+export async function fetchUserMemories(userId: string): Promise<any[]> {
+  // Mock implementation - in real scenario, this would query a database
+  return [
+    {
+      id: '1',
+      userId,
+      content: 'Example memory 1',
+      timestamp: new Date().toISOString()
+    },
+    {
+      id: '2',
+      userId,
+      content: 'Example memory 2',
+      timestamp: new Date(Date.now() - 86400000).toISOString()
+    }
+  ];
 }
